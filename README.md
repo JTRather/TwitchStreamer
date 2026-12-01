@@ -1,4 +1,4 @@
-# TwitchTracker – Steam Game Discovery for Streamers
+# TwitchStreamer – Steam Game Discovery for Streamers
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
 
@@ -23,7 +23,7 @@ The app breaks the decision into four sub-questions and answers each one with th
 
 ## How to run it
 
-1. Open the notebook in Google Colab by clicking the **Open in Colab** badge at the top of this page (or open `Steam_Pick.ipynb` from this repository in Colab).
+1. Open the notebook in Google Colab by clicking the **Open in Colab** badge at the top of this page (or open `Twitch_Streamer.ipynb` from this repository in Colab).
 2. **Data:** nothing to do. `steam_games.csv` is in this repository, and the notebook loads it automatically (from the same folder if the file is there, otherwise from GitHub).
 3. **Twitch keys (needed only for the live Twitch part, sub-questions 3 and 4):**
    1. Register a free app at <https://dev.twitch.tv/console> to get a Client ID and a Client Secret.
