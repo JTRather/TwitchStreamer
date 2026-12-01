@@ -93,7 +93,7 @@ Columns used: `appid`, `name`, `release_year`, `peak_ccu`, `avg_playtime_hours`,
 
 ## Repository contents
 
-- `Steam_Pick.ipynb`: the project notebook (runs top to bottom)
+- `Twtich_Streamer.ipynb`: the project notebook (runs top to bottom)
 - `steam_games.csv`: the data file
 - `README.md`: this page
 
