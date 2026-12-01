@@ -1,87 +1,112 @@
-# TwitchStreamer
-My app helps Twitch and YouTube creators decide which Steam game to stream next by ranking games based on concurrent players, average playtime, release date, and player ratings.
-
-# StreamPick – Steam Game Discovery for Streamers
-
-My app helps Twitch and YouTube content creators decide which Steam game to stream next by analyzing player popularity, average playtime, and player ratings to identify potentially promising games.
+# TwitchTracker – Steam Game Discovery for Streamers
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
 
 ## Problem
 
-Twitch and YouTube content creators must constantly decide which games to play to attract and maintain an audience. Choosing a game can be difficult because popular games may have significant competition from other streamers, while less popular games may have limited audience interest. StreamPick analyzes Steam game data to help creators identify games with strong player interest, engagement, and ratings.
+Twitch and YouTube creators must constantly decide which game to play to attract and keep an audience. A very popular game may have lots of competing streamers, while a lesser-known game may have little audience interest.
+
+**My app helps Twitch and YouTube creators decide which Steam game to stream next by ranking games based on concurrent players, average playtime, release date, and player ratings.**
 
 ## What it does
 
-My app answers three questions:
+The app breaks the decision into four sub-questions and answers each one with the data:
 
-1. **Popularity:** Which Steam games have the highest peak concurrent player counts?
-2. **Engagement:** Which games have the highest average playtime per owner?
-3. **Recommendation:** Which games combine strong player ratings with high concurrent player counts?
+| # | Sub-question | What the app tells the user | Own idea? |
+|---|---|---|---|
+| 1 | **Crowds:** Which games have the most players online at once? | The top games by peak concurrent players (`peak_ccu`). | Menu |
+| 2 | **Staying power:** Which games keep players playing the longest? | The top games by average playtime (`avg_playtime_hours`), which means many episodes of content. | Menu |
+| 3 | **Competition:** How crowded is each strong game on Twitch right now? | For the 20 best-scoring games, the live viewers, live channels, and **viewers per channel**, using the Twitch Helix API. | ✅ Yes |
+| 4 | **Recommendation:** Which game should I stream next? | A final top-5 list that combines crowds, staying power, ratings, freshness (release year), and low Twitch competition, plus a one-sentence recommendation. | ✅ Yes |
 
-StreamPick uses these results to generate a shortlist of games that may be worth considering for a Twitch or YouTube stream.
-
-The project may also incorporate live Twitch streaming data to compare viewer counts and the number of channels streaming each game.
-
-## Data
-
-The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff.
-
-This repository uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
-
-The project uses the following dataset columns:
-
-- `name`: Game title
-- `peak_ccu`: Peak concurrent Steam players
-- `avg_playtime_hours`: Average playtime per owner
-- `pct_pos_total`: Percentage of positive player reviews
-- `num_reviews_total`: Total number of player reviews
-- `release_date`: Game release date
-
-**Data limitation:** Steam player counts represent a March 2025 snapshot and do not necessarily reflect current player activity. Steam concurrent players also do not directly measure Twitch or YouTube viewership.
-
-## Built with
-
-- **Python:** Main programming language
-- **pandas:** Data cleaning, filtering, and analysis
-- **Google Colab:** Development environment
-- **GitHub:** Version control and project publishing
-- **Twitch Helix API (planned):** Retrieving live streaming and viewer information
-- **Matplotlib (planned):** Data visualization
+**How the final score works:** each Steam measure is turned into points from 0 to 1 by a small function (for example, 20,000 or more players earns full crowd points, so one giant game does not dominate). Steam score = 30% crowds + 25% staying power + 25% ratings + 20% freshness. Final score = 80% Steam score + 20% Twitch opportunity (viewers per channel).
 
 ## How to run it
 
-Coming soon.
+1. Open the notebook in Google Colab by clicking the **Open in Colab** badge at the top of this page (or open `Steam_Pick.ipynb` from this repository in Colab).
+2. **Data:** nothing to do. `steam_games.csv` is in this repository, and the notebook loads it automatically (from the same folder if the file is there, otherwise from GitHub).
+3. **Twitch keys (needed only for the live Twitch part, sub-questions 3 and 4):**
+   1. Register a free app at <https://dev.twitch.tv/console> to get a Client ID and a Client Secret.
+   2. In Colab, click the 🔑 **Secrets** icon in the left sidebar.
+   3. Add two secrets named exactly `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`, paste in your values, and turn on **Notebook access** for both.
+4. Click **Runtime → Run all**.
 
-Planned steps:
-
-1. Download or clone this repository.
-2. Make sure Python is installed.
-3. Install the required Python packages.
-4. Place `steam_games.csv` in the project directory.
-5. Run the Python application.
+To run **without** Twitch (for example, if you have no keys), change `USE_TWITCH = True` to `USE_TWITCH = False` in the Twitch cell. The notebook then skips sub-question 3 and ranks games using the Steam data only. API keys are never typed into the code.
 
 ## Example output
 
-Coming soon.
+Real output from the notebook:
 
-The application will display:
+**Sub-question 1: games with the most players online at once**
 
-- The most popular Steam games based on peak concurrent players.
-- Games with the highest average playtime.
-- Recommended games based on player ratings and popularity.
-- Potentially, live Twitch viewer and channel statistics.
+```
+                     name  peak_ccu
+0        Counter-Strike 2   1212356
+181  Monster Hunter Wilds    703236
+1     PUBG: BATTLEGROUNDS    616738
+2                  Dota 2    555977
+911         Split Fiction    201694
+```
+
+**Sub-question 2: games with the longest average playtime**
+
+```
+                         name  avg_playtime_hours
+254  FINAL FANTASY XIV Online               837.6
+2                      Dota 2               717.2
+0            Counter-Strike 2               553.2
+220           Killing Floor 2               546.2
+7                        Rust               353.2
+```
+
+**Sub-question 4: recommendation (Steam data only, with `USE_TWITCH = False`)**
+
+```
+                name  release_year  peak_ccu  avg_playtime_hours  pct_pos_total  final_score
+16   Baldur's Gate 3          2023     48021               156.4             96        0.872
+12        ELDEN RING          2022     46121               196.1             92        0.868
+98          Factorio          2020     16739               228.7             97        0.826
+255   Cookie Clicker          2021     13198               308.7             96        0.785
+59     7 Days to Die          2024     25426               107.6             88        0.765
+
+Recommendation: stream Baldur's Gate 3 next.
+```
+
+**Sub-questions 3 and 4 with live Twitch data**
+
+<!-- TODO (Justin): run the notebook in Colab WITH your Twitch secrets, then paste the real
+     "LIVE TWITCH COMPETITION" table and the "TOP 5 GAMES TO STREAM NEXT" table here, and delete this comment. -->
+
+## Data
+
+The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025, shared under the MIT License by its creator, artermiloff. This repository uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
+
+Columns used: `appid`, `name`, `release_year`, `peak_ccu`, `avg_playtime_hours`, `pct_pos_total`, `num_reviews_total`.
+
+**Data limitations:** Steam player counts are a March 2025 snapshot, while Twitch numbers are live, so they come from different times. Steam concurrent players do not directly measure Twitch or YouTube viewership. Twitch returns only the top 100 streams per game, and some Steam names do not match a Twitch category exactly.
+
+## Built with
+
+- **Python** and **pandas** for data cleaning, scoring, and ranking
+- **Twitch API** (through the `requests` package) for live viewers and channels
+- **Google Colab** as the development environment and **GitHub** for version control
+
+## Repository contents
+
+- `Steam_Pick.ipynb`: the project notebook (runs top to bottom)
+- `steam_games.csv`: the data file
+- `README.md`: this page
 
 ## AI Use Disclosure
 
-AI tools, including ChatGPT, may be used to assist with brainstorming, understanding Python concepts, debugging, and improving project documentation.
+<!-- Edit the brackets so every line is true for you. -->
 
-All submitted code will be reviewed and tested by the author to ensure an understanding of the program's functionality. AI assistance will be disclosed in accordance with the course requirements.
+- **Tools used:** Claude (Anthropic) and Gemini
+- **What I asked:** I asked the AI to review my notebook against the project rubric, to help me organize my code into a class with one method per sub-question, to help me connect the Twitch API to my Steam rankings, and to help improve my README and code comments.
+- **What I changed:** [Describe what you edited, tested, or rejected, for example the score weights, the number of games checked on Twitch, or the wording of the text cells.]
+- **What I wrote myself:** [Describe your own work, for example choosing the topic and the sub-questions, the first versions of `top_popular`, `top_engaging`, and the Twitch connection code, and the Colab Secrets setup.]
+- **Do I understand every line?**  No.
 
 ## Author
 
-Justin Rather
-
-University of Georgia  
-Terry College of Business  
-MIST 4600 – Fall 2026
+Justin Rather · University of Georgia, Terry College of Business · MIST 4600, Fall 2026
