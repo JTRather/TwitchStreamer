@@ -74,8 +74,6 @@ Recommendation: stream Baldur's Gate 3 next.
 
 **Sub-questions 3 and 4 with live Twitch data**
 
-<!-- TODO (Justin): run the notebook in Colab WITH your Twitch secrets, then paste the real
-     "LIVE TWITCH COMPETITION" table and the "TOP 5 GAMES TO STREAM NEXT" table here, and delete this comment. -->
 
 ## Data
 
@@ -121,7 +119,12 @@ STREAMLIT LINK:
 https://twitchstreamer-ct8hvwwzfzosh7nh5twz87.streamlit.app/
 ## AI Use Disclosure
 
-<!-- Edit the brackets so every line is true for you. -->
+## Limitations
+
+- Steam numbers are a **March 2025 snapshot**; Twitch numbers are **live right now**, so the two come from different times.
+- Steam concurrent players do not directly measure Twitch or YouTube viewership.
+- Twitch returns only the top 100 streams per game, and some Steam names do not match a Twitch category exactly.
+- The caps and weights (30/25/25/20 and 80/20) are my own judgment, not a proven formula.
 
 - **Tools used:** Gemini, Deepseek API / OpenCode Agent
 - **What I asked:** I asked the AI to review my notebook against the project rubric, to help me organize my code into a class with one method per sub-question, to help me connect the Twitch API to my Steam rankings, and to help improve my README and code comments. I asked deepseek's API to create a more complex streamlit ux that goes beyond the charts.
