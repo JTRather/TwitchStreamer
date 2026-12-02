@@ -101,8 +101,8 @@ Columns used: `appid`, `name`, `release_year`, `peak_ccu`, `avg_playtime_hours`,
 
 <!-- Edit the brackets so every line is true for you. -->
 
-- **Tools used:** Claude (Anthropic) and Gemini
-- **What I asked:** I asked the AI to review my notebook against the project rubric, to help me organize my code into a class with one method per sub-question, to help me connect the Twitch API to my Steam rankings, and to help improve my README and code comments.
+- **Tools used:** Gemini, Deepseek API / OpenCode Agent
+- **What I asked:** I asked the AI to review my notebook against the project rubric, to help me organize my code into a class with one method per sub-question, to help me connect the Twitch API to my Steam rankings, and to help improve my README and code comments. I asked deepseek's API to create a more complex streamlit ux that goes beyond the charts.
 - **What I changed:** [Describe what you edited, tested, or rejected, for example the score weights, the number of games checked on Twitch, or the wording of the text cells.]
 - **What I wrote myself:** [Describe your own work, for example choosing the topic and the sub-questions, the first versions of `top_popular`, `top_engaging`, and the Twitch connection code, and the Colab Secrets setup.]
 - **Do I understand every line?**  No.
