@@ -116,14 +116,17 @@ Balanced — a mix of audience size, reviews, and playtime
 Popular right now — gives peak players the biggest weight
 Highly rated — gives positive reviews the biggest weight
 
+
+STREAMLIT LINK: 
+https://twitchstreamer-ct8hvwwzfzosh7nh5twz87.streamlit.app/
 ## AI Use Disclosure
 
 <!-- Edit the brackets so every line is true for you. -->
 
 - **Tools used:** Gemini, Deepseek API / OpenCode Agent
 - **What I asked:** I asked the AI to review my notebook against the project rubric, to help me organize my code into a class with one method per sub-question, to help me connect the Twitch API to my Steam rankings, and to help improve my README and code comments. I asked deepseek's API to create a more complex streamlit ux that goes beyond the charts.
-- **What I changed:** [Describe what you edited, tested, or rejected, for example the score weights, the number of games checked on Twitch, or the wording of the text cells.]
-- **What I wrote myself:** [Describe your own work, for example choosing the topic and the sub-questions, the first versions of `top_popular`, `top_engaging`, and the Twitch connection code, and the Colab Secrets setup.]
+- **What I changed:** I changed the lines where formatting was off. Where the dataframes were not working originally
+- **What I wrote myself:** I wrote the lines to connect the twitch api to the steam games csv. I wrote the line where 
 - **Do I understand every line?**  No.
 
 ## Author
