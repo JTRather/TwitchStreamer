@@ -99,48 +99,15 @@ Columns used: `appid`, `name`, `release_year`, `peak_ccu`, `avg_playtime_hours`,
 
 
 
-Twitch Streamer — newbie version
+Twitch Streamer —
 A single-file Streamlit app that helps a Twitch or YouTube creator choose a Steam game to stream next. It is the beginner-friendly companion to the full app in the parent folder.
-
-Twitch Streamer preview
-
-Why this version exists
-The full app is intentionally large: multiple pages, Twitch OAuth, live stream thumbnails, custom cards, and advanced charts. This version takes the same idea and keeps only what a first Streamlit project needs:
-
-one Python file, app.py
-one page with a sidebar
-no Twitch login or API keys
-only the Python ideas from the Python 4600 notes
-game cover pictures, cards, metrics, a chart, and a table
-It is a good starting point before moving on to the full app.
 
 What it does
 Reads 1,000 Steam games from steam_games.csv.
 Filters by genre and maximum price.
 Scores each game from 0 to 100.
 Shows the top pick with cover art, a description, and key numbers.
-Shows the rest of the shortlist as picture cards.
-Fetches the current Steam player count for the top pick from a public API.
-Draws a simple bar chart of peak players.
-Shows a data table and a CSV download button.
-Links every pick to its Steam page and a Twitch search.
-Try it
-Install the three packages:
 
-python -m pip install -r requirements.txt
-Run it from this folder:
-
-streamlit run app.py
-Or run it from the parent folder:
-
-streamlit run newbie/app.py
-On a Windows laptop where python is not on the path, use py instead:
-
-py -m pip install -r requirements.txt
-py -m streamlit run app.py
-Streamlit prints a local address, usually http://localhost:8501. If that port is busy, choose another one:
-
-streamlit run app.py --server.port 8505
 How to use it
 Genre — choose one genre, or leave it on All genres.
 Maximum price — drag the slider down to see only cheaper or free games.
@@ -148,65 +115,7 @@ What matters most? — choose the scoring style:
 Balanced — a mix of audience size, reviews, and playtime
 Popular right now — gives peak players the biggest weight
 Highly rated — gives positive reviews the biggest weight
-Long playtime — gives average hours the biggest weight
-How many picks? — choose 3 to 9 games.
-Read Tonight's pick at the top.
-Browse the More good choices cards.
-Compare the picks in the bar chart.
-Explore the table, or download it as a CSV.
-The Show live Steam players (top pick) checkbox controls the one live API request. Turning it off makes the page a little faster.
 
-How the score works
-Every game gets four signals, each scaled to 0–100:
-
-Signal	How it is calculated
-Popularity	min(peak_ccu / 1,000,000, 1) × 100
-Rating	pct_pos_total (already a percentage)
-Staying power	min(avg_playtime_hours / 100, 1) × 100
-Freshness	min(max((release_year - 2015) / 10, 0), 1) × 100
-The final score is a weighted average:
-
-score = popularity × w1
-      + rating     × w2
-      + staying    × w3
-      + freshness  × w4
-The sidebar choice sets the weights:
-
-Focus	Popularity	Rating	Staying	Freshness
-Balanced	35%	35%	20%	10%
-Popular right now	60%	20%	10%	10%
-Highly rated	15%	65%	10%	10%
-Long playtime	15%	15%	60%	10%
-Example: Counter-Strike 2 has 1.21M peak players, 86% positive reviews, 553 average hours, and a 2012 release year. Its balanced score is:
-
-100 × 0.35 + 86 × 0.35 + 100 × 0.20 + 0 × 0.10 = 85.1
-Games without average-playtime data are skipped because the staying-power signal would be undefined. The score is meant to start a conversation, not to be a perfect prediction — you still make the final call.
-
-What the numbers mean
-Peak players — the highest number of concurrent players in the Steam snapshot.
-Positive reviews — the percentage of Steam reviews that are positive.
-Average playtime — average hours played by reviewers.
-Playing on Steam right now — live count from Steam's public API for the top pick only.
-Match score — the 0–100 score produced by the four signals and weights.
-Course ideas used
-Week	Idea	Where it appears
-2	Variables, f-strings	format_number(), card text
-3	if / elif / else	weights_for()
-4	for loops	get_genres(), pick_games(), card grid
-5	Lists, dictionaries, sets	genres, weights, top_picks
-6	Functions	clean_name(), pick_games(), get_live_players()
-8	Classes	Game with match() and price_label()
-10	pandas and CSV files	pd.read_csv(), filtering, to_csv()
-11	Web API	requests.get(), status code, .json()
-—	Streamlit UI	st.title, st.image, st.columns, st.metric, st.dataframe
-Project files
-File	Purpose
-app.py	The whole Streamlit app
-requirements.txt	streamlit, pandas, and requests
-steam_games.csv	A copy of the 1,000-game Steam snapshot
-screenshot.png	The preview image above
-.streamlit/config.toml	A dark purple Streamlit theme
-README.md	This guide
 ## AI Use Disclosure
 
 <!-- Edit the brackets so every line is true for you. -->
